@@ -33,7 +33,7 @@ while [ $# -gt 0 ]; do
 done
 
 [ -f "$SRC/SKILL.md" ] || { echo "error: $SRC/SKILL.md not found (run from the repository)" >&2; exit 2; }
-command -v python3 >/dev/null || echo "warning: python3 not found; the skill's scripts need Python 3.9+" >&2
+command -v python3 >/dev/null || echo "warning: python3 not found; the skill's scripts need Python 3.10+" >&2
 
 case "$MODE" in
   global) DEST_DIR="$HOME/.claude/skills" ;;

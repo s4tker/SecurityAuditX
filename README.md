@@ -89,8 +89,8 @@ not enough evidence to decide, the finding is marked **not verified**.
 ## Requirements
 
 - [Claude Code](https://code.claude.com/docs) with skills support.
-- Python 3.9 or newer on `PATH` as `python3` (developed and tested with
-  Python 3.14; the CI workflow is configured for 3.9, 3.12 and 3.13).
+- Python 3.10 or newer on `PATH` as `python3` (developed with Python 3.14;
+  CI tests 3.10, 3.12 and 3.14).
 - Git (optional, for history scanning).
 - Linux or macOS. Windows has not been tested (`install.sh` is a Bash
   script; you can copy the folder manually).

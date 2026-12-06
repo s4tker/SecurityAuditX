@@ -16,7 +16,7 @@ different command.
 ## Requirements
 
 - Claude Code with skills support.
-- `python3` (3.9+) on `PATH`. The scripts use only the standard library.
+- `python3` (3.10+) on `PATH`. The scripts use only the standard library.
 - Optional: `git` for history scanning.
 
 ## A. Global installation

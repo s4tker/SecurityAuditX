@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Minimum Python version is now 3.10: Python 3.9 is end-of-life and no
+  longer available on GitHub's `ubuntu-latest` runner (Ubuntu 26.04).
+- CI tests Python 3.10, 3.12 and 3.14 with `fail-fast: false`, and uses
+  `actions/checkout@v7` and `actions/setup-python@v7` (Node.js 24).
+
 ## [0.1.0] - 2026-12-06
 
 First version. Not yet published.
