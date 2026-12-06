@@ -1,7 +1,8 @@
 """Minimal HTTP client for the probe scripts (standard library only).
 
 Only called after check_target.require_allowed() accepted the scope.
-Redirects are not followed, so a request cannot leave the approved host.
+Redirects are not followed and system proxies are ignored, so a request
+cannot leave the approved host or pass through a third party.
 Response bodies are hashed; only a short redacted preview is kept.
 """
 from __future__ import annotations
@@ -27,7 +28,9 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-_OPENER = urllib.request.build_opener(_NoRedirect)
+# ProxyHandler({}) ignores HTTP(S)_PROXY variables: test traffic must go
+# straight to the approved target, never through a third-party proxy.
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect)
 
 
 def identity_headers(scope: dict, identity: str | None) -> dict:

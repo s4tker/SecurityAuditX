@@ -222,6 +222,20 @@ class SourceSafetyTests(unittest.TestCase):
         # check_target only resolves names; it never opens a connection.
         self.assertNotIn("connect(", (SCRIPTS / "check_target.py").read_text())
 
+    def test_http_client_ignores_system_proxies(self):
+        import urllib.request
+        import _http
+        # The default ProxyHandler (which reads HTTP_PROXY) must not be installed.
+        proxies = [h for h in _http._OPENER.handlers if isinstance(h, urllib.request.ProxyHandler)]
+        self.assertTrue(all(not h.proxies for h in proxies))
+
+    def test_non_ascii_output_on_legacy_console(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "app.js").write_text("eval(userInput); // comentario → ñ ✓\n", encoding="utf-8")
+            proc = run_script("scan_patterns.py", tmp, env={"PYTHONIOENCODING": "ascii"})
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertIn("→ ñ ✓", proc.stdout)
+
     def test_http_client_does_not_follow_redirects(self):
         import _http
         self.assertIsNone(_http._NoRedirect().redirect_request(None, None, 302, "", {}, "http://evil.example"))

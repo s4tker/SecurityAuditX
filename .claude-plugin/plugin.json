@@ -1,6 +1,6 @@
 {
   "name": "securityauditx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Security audit skill for web applications: access control, secrets exposure, payment integrity, authentication, injection and security configuration. Static by default; dynamic tests only with explicit authorization. Writes SECURITY-AUDIT.md with evidence.",
   "author": {
     "name": "s4tker",

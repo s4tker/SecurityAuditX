@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-06
+
+### Fixed
+
+- Probe scripts ignore `HTTP_PROXY`/`HTTPS_PROXY`, so dynamic test traffic
+  never goes through a system or corporate proxy.
+- Scripts always write UTF-8 output, so non-ASCII text in audited code
+  cannot crash them on Windows consoles.
+- Temporary directory instructions now cover Windows.
+
 ### Added
 
 - The repository is now a Claude Code plugin and marketplace

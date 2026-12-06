@@ -48,6 +48,13 @@ Detection in `detect_stack.py`, routes in `list_routes.py`, notes in
 - Every file in `references/` must be linked from `SKILL.md` (tested).
 - Keep the `description` under 1,536 characters (tested).
 
+## Releasing a new version
+
+Claude Code caches plugins by version: users only receive changes when the
+version number changes. For every release, bump the version in
+`.claude-plugin/plugin.json` and `VERSION` in `skills/security-audit/scripts/_common.py`
+(a test checks they match) and add a section to `CHANGELOG.md`.
+
 ## Pull requests
 
 - One topic per pull request, with tests.

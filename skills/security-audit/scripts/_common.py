@@ -14,7 +14,15 @@ import sys
 from pathlib import Path
 from typing import Iterator, Optional
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
+
+# Always emit UTF-8, so non-ASCII text in audited code cannot crash the
+# scripts on consoles with a legacy encoding (e.g. cp1252 on Windows).
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 # Directories that are never walked: dependencies, VCS data, caches.
 SKIP_DIRS = {

@@ -72,6 +72,13 @@ class LiveLabTests(unittest.TestCase):
                      "--idempotency", "same", "--verify-path", "/api/orders/3/charges", env=TOKENS)
         self.assertEqual(json.loads(d["verify"]["json"])["charges"], 1)
 
+    def test_system_proxy_is_ignored(self):
+        """With a dead proxy configured, requests must still go straight to the lab."""
+        dead_proxy = {"HTTP_PROXY": "http://127.0.0.1:9", "http_proxy": "http://127.0.0.1:9",
+                      "NO_PROXY": "", "no_proxy": ""}
+        d = run_json("check_headers.py", "--scope", str(self.scope), "--path", "/api/health", env=dead_proxy)
+        self.assertEqual(d["results"][0]["status"], 200)
+
     def test_check_headers_reports_missing_headers(self):
         d = run_json("check_headers.py", "--scope", str(self.scope), "--path", "/api/health")
         result = d["results"][0]

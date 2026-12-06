@@ -18,8 +18,10 @@ Arguments given by the user: `$ARGUMENTS`
 1. **Do not modify the audited project.** No edits, fixes, formatting,
    dependency installs, config or database changes. The only file you may
    create in it is `SECURITY-AUDIT.md` (ask before replacing an existing one).
-   Put all intermediate files in a temporary directory outside the project,
-   e.g. `/tmp/security-audit-<project-name>/`.
+   Put all intermediate files in a temporary directory outside the project:
+   `/tmp/security-audit-<project-name>/` on Linux/macOS, or
+   `security-audit-<project-name>` inside the system temp folder on Windows
+   (`$env:TEMP` / `%TEMP%`). Below it is written as `/tmp/security-audit-<name>/`.
 2. **Static Audit is the default.** Never send a request to a running
    service unless the user has authorized Dynamic Audit for a named,
    non-production target (see "Modes").

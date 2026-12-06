@@ -20,7 +20,7 @@ def run_script(name: str, *args: str, env: dict | None = None, timeout: int = 12
     full_env = {**os.environ, **(env or {}), "PYTHONDONTWRITEBYTECODE": "1"}
     return subprocess.run(
         [sys.executable, str(SCRIPTS / name), *args],
-        capture_output=True, text=True, timeout=timeout, env=full_env,
+        capture_output=True, text=True, encoding="utf-8", timeout=timeout, env=full_env,
     )
 
 
