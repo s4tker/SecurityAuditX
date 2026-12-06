@@ -40,6 +40,11 @@ cp -R skills/security-audit ~/.claude/skills/
 
 ## B. Project installation
 
+In the commands below, replace `/path/to/your/project` with the real folder
+of your project (for example `~/Projects/my-shop`). Tip: type the command up
+to the path, then drag the project folder into the terminal to paste its
+path, or run `pwd` inside the project folder to print it.
+
 ```bash
 ./install.sh --project /path/to/your/project
 ```

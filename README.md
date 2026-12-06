@@ -115,12 +115,42 @@ cd SecurityAuditX
 # installs to ~/.claude/skills/security-audit
 ```
 
-**B. Project install** (shared with your team through the project repo):
+**B. Project install** (only for one project; shared with your team through
+that project's repository):
 
 ```bash
 ./install.sh --project /path/to/your/project
-# installs to /path/to/your/project/.claude/skills/security-audit
 ```
+
+`/path/to/your/project` is not a real path: replace it with the folder of
+**your** project. For example, if your project is the folder `my-shop`
+inside `Projects` in your home folder:
+
+```bash
+./install.sh --project ~/Projects/my-shop
+```
+
+<details>
+<summary><b>I don't know the path of my project. How do I find it?</b></summary>
+
+- **Easiest:** type `./install.sh --project ` (with a space at the end),
+  then drag your project folder from the file manager (Finder on macOS)
+  and drop it into the terminal window. The path is written for you.
+  Press Enter.
+- **Or** open a terminal inside your project folder and run `pwd`. It
+  prints the path; copy it.
+
+</details>
+
+The script creates the folders `.claude/skills/security-audit` inside your
+project by itself. You do not need to create them. To check:
+
+```bash
+ls ~/Projects/my-shop/.claude/skills/security-audit
+```
+
+You should see `SKILL.md` in the list. (Folders starting with a dot are
+hidden in file managers: that is normal.)
 
 Add `--link` to create a symlink instead of a copy (updates with
 `git pull`). An existing installation is never overwritten: use `--update`,
@@ -248,10 +278,31 @@ Test-Path "$env:USERPROFILE\.claude\skills\security-audit\SKILL.md"
 It must print `True`. If it prints `False`, you were not in the
 SecurityAuditX folder: repeat step 3 (the `cd` command) and step 4.
 
-> **Only for one project instead of all of them:** replace
-> `"$env:USERPROFILE\.claude\skills"` in both commands with your project's
-> folder followed by `\.claude\skills`, for example
-> `"C:\Projects\my-app\.claude\skills"`.
+<details>
+<summary><b>Only for one project instead of all of them? Open this.</b></summary>
+
+First get your project's path:
+
+1. Open your project folder in **File Explorer**.
+2. Click the **address bar** at the top of the window (where the folder
+   name is). It changes to the full path, for example
+   `C:\Users\<your-name>\Projects\my-shop`.
+3. Press **Ctrl+C** to copy it.
+
+Then run these commands in PowerShell from the SecurityAuditX folder. In the
+first line, paste your path between the quotes, replacing the example:
+
+```powershell
+$project = "C:\Users\<your-name>\Projects\my-shop"
+New-Item -ItemType Directory -Force "$project\.claude\skills" | Out-Null
+Copy-Item -Recurse skills\security-audit "$project\.claude\skills\"
+Test-Path "$project\.claude\skills\security-audit\SKILL.md"
+```
+
+The last command must print `True`. The folders `.claude\skills` are
+created for you inside your project.
+
+</details>
 
 #### Step 5. Use it
 
