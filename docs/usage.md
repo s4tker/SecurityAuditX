@@ -4,26 +4,26 @@ Open Claude Code in the root of the project you want to audit.
 
 ## Commands
 
-If you installed SecurityAuditX as a plugin, the command is
-`/securityauditx:security-audit`. If you copied the folder manually, it is
-`/security-audit`. The examples below use the plugin form; the arguments
-are the same in both.
+The command is `/security-audit`, whether you installed SecurityAuditX as
+a plugin or copied the folder manually. With the plugin, the full name
+`/securityauditx:security-audit` also works; use it only if another skill
+or command on your computer is also called `security-audit`.
 
 The command accepts optional words in any order. Claude Code passes them to
 the skill as `$ARGUMENTS`; they are not separate commands.
 
 | You type | Result |
 |---|---|
-| `/securityauditx:security-audit` | Static audit with every applicable module |
-| `/securityauditx:security-audit access-control` | Only access control |
-| `/securityauditx:security-audit secrets-exposure` | Only secrets |
-| `/securityauditx:security-audit payment-integrity` | Only payment integrity |
-| `/securityauditx:security-audit authentication` | Only authentication |
-| `/securityauditx:security-audit injection-testing` (or `injection`) | Only injection |
-| `/securityauditx:security-audit configuration` | Only security configuration |
-| `/securityauditx:security-audit authentication configuration` | Two modules |
-| `/securityauditx:security-audit dynamic http://localhost:3000` | Static audit, then a dynamic test plan for that target (asks for authorization) |
-| `/securityauditx:security-audit payment-integrity controlled` | Payment checks including concurrency tests (asks for authorization and a sandbox) |
+| `/security-audit` | Static audit with every applicable module |
+| `/security-audit access-control` | Only access control |
+| `/security-audit secrets-exposure` | Only secrets |
+| `/security-audit payment-integrity` | Only payment integrity |
+| `/security-audit authentication` | Only authentication |
+| `/security-audit injection-testing` (or `injection`) | Only injection |
+| `/security-audit configuration` | Only security configuration |
+| `/security-audit authentication configuration` | Two modules |
+| `/security-audit dynamic http://localhost:3000` | Static audit, then a dynamic test plan for that target (asks for authorization) |
+| `/security-audit payment-integrity controlled` | Payment checks including concurrency tests (asks for authorization and a sandbox) |
 
 ## Natural-language requests
 

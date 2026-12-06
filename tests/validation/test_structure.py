@@ -181,7 +181,8 @@ class PluginManifestTests(unittest.TestCase):
         name, market = self.plugin["name"], self.market["name"]
         self.assertIn("/plugin marketplace add s4tker/SecurityAuditX", readme)
         self.assertIn(f"/plugin install {name}@{market}", readme)
-        self.assertIn(f"/{name}:security-audit", readme)
+        self.assertIn(f"/{name}:security-audit", readme)  # documented as fallback
+        self.assertIn("/security-audit access-control", readme)
 
 
 if __name__ == "__main__":

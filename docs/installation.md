@@ -2,10 +2,12 @@
 
 There are two ways to install SecurityAuditX:
 
-| Method | Steps | Command you use |
-|---|---|---|
-| **Plugin** (recommended) | Two commands inside Claude Code, same on every system | `/securityauditx:security-audit` |
-| **Manual copy** | Download the repository and copy one folder | `/security-audit` |
+| Method | Steps |
+|---|---|
+| **Plugin** (recommended) | Two commands inside Claude Code, same on every system |
+| **Manual copy** | Download the repository and copy one folder |
+
+With both methods the command is `/security-audit`.
 
 Both install the same skill (`skills/security-audit/`). Install it in only
 one way, to avoid having it twice.
@@ -41,7 +43,9 @@ The second command asks for a scope:
 | **project** | Recorded in the project's `.claude/settings.json`, so people who work on that repository get it too |
 | **local** | Only you, only in this project |
 
-Restart Claude Code. The command is `/securityauditx:security-audit`.
+Restart Claude Code. The command is `/security-audit` (the full name
+`/securityauditx:security-audit` also works, and is only needed if another
+skill or command is also called `security-audit`).
 
 On Claude Code 2.1.275 or newer, one line does both steps:
 
@@ -204,6 +208,6 @@ are **not** pre-approved: you see and approve each of those commands.
 ## Check the installation
 
 1. Start a new Claude Code session.
-2. Type `/` and look for `securityauditx:security-audit` (plugin) or
-   `security-audit` (manual copy).
+2. Type `/secu` and look for `securityauditx:security-audit` (plugin) or
+   `security-audit` (manual copy) in the list.
 3. Ask: "What modules does the security-audit skill have?"

@@ -5,7 +5,7 @@ vulnerabilities before they reach production, and writes a report with
 evidence.
 
 ```
-/securityauditx:security-audit
+/security-audit
 ```
 
 ## What is SecurityAuditX?
@@ -119,12 +119,14 @@ your projects (recommended for most people).
 **3.** Close Claude Code and open it again. The command is now available:
 
 ```
-/securityauditx:security-audit
+/security-audit
 ```
 
-Plugin commands always start with the plugin name (`securityauditx:`).
-You can also just ask in plain language, for example "audit this project
-for security issues", and Claude loads the skill by itself.
+The full name `/securityauditx:security-audit` also works. You only need
+it if another skill or command on your computer is also called
+`security-audit`. You can also just ask in plain language, for example
+"audit this project for security issues", and Claude loads the skill by
+itself.
 
 > On Claude Code 2.1.275 or newer, steps 1 and 2 can be done in one line:
 > `/plugin install securityauditx --marketplace s4tker/SecurityAuditX`
@@ -186,17 +188,16 @@ Open Claude Code and follow the [Installation](#installation) steps above
 In Claude Code, from the root of the project you want to audit:
 
 ```
-/securityauditx:security-audit                        full static audit, all applicable modules
-/securityauditx:security-audit access-control         one module
-/securityauditx:security-audit secrets-exposure
-/securityauditx:security-audit payment-integrity
-/securityauditx:security-audit authentication
-/securityauditx:security-audit injection-testing configuration    several modules
-/securityauditx:security-audit dynamic http://localhost:3000      also plan dynamic tests (asks first)
+/security-audit                                  full static audit, all applicable modules
+/security-audit access-control                   one module
+/security-audit secrets-exposure
+/security-audit payment-integrity
+/security-audit authentication
+/security-audit injection-testing configuration  several modules
+/security-audit dynamic http://localhost:3000    also plan dynamic tests (asks first)
 ```
 
-If you installed the skill by copying the folder manually instead of as a
-plugin, the command is shorter: `/security-audit` (same arguments).
+Tip: type `/secu` and choose the command from the list that appears.
 
 The words after the command are passed to the skill as arguments; the
 skill reads them and selects modules and mode. You can also ask in plain

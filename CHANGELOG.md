@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Documentation uses the short command `/security-audit` for plugin
+  installs too (verified: Claude Code resolves it to
+  `securityauditx:security-audit`). The full name is documented for the
+  case of a name conflict.
+
 ## [0.1.1] - 2026-12-06
 
 ### Fixed
