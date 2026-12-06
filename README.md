@@ -97,17 +97,30 @@ not enough evidence to decide, the finding is marked **not verified**.
 
 ## Installation
 
-SecurityAuditX is a Claude Code **plugin**. You install it with two
-commands typed **inside Claude Code**. They are the same on Windows,
-macOS and Linux: nothing to download, unzip or copy by hand.
+There are two ways to install SecurityAuditX. Choose **one**:
 
-**1.** Open Claude Code and type:
+| Option | How | Best for |
+|---|---|---|
+| [**1. Plugin**](#option-1-install-as-a-plugin-recommended) (recommended) | Two commands inside Claude Code | Most people. Same steps on Windows, macOS and Linux |
+| [**2. Clone the repository**](#option-2-clone-the-repository) | Download the code with Git and copy one folder | If you want the source code on your computer, or prefer not to use plugins |
+
+With both options the command is `/security-audit`.
+
+> **Windows users:** install Python first. See
+> [Windows step by step](#windows-step-by-step).
+
+### Option 1: Install as a plugin (recommended)
+
+**1.** Open a terminal (on Windows: **PowerShell**), start Claude Code by
+typing `claude` and pressing **Enter**.
+
+**2.** Inside Claude Code, type:
 
 ```
 /plugin marketplace add s4tker/SecurityAuditX
 ```
 
-**2.** Then type:
+**3.** Then type:
 
 ```
 /plugin install securityauditx@securityauditx
@@ -116,7 +129,15 @@ macOS and Linux: nothing to download, unzip or copy by hand.
 Claude Code asks where to install it. Choose **user** to have it in all
 your projects (recommended for most people).
 
-**3.** Close Claude Code and open it again. The command is now available:
+**4.** Close Claude Code (type `/exit`) and open it again **inside the
+folder of the project you want to audit**:
+
+```bash
+cd path/to/your/project
+claude
+```
+
+**5.** Type the command:
 
 ```
 /security-audit
@@ -128,15 +149,189 @@ it if another skill or command on your computer is also called
 "audit this project for security issues", and Claude loads the skill by
 itself.
 
-> On Claude Code 2.1.275 or newer, steps 1 and 2 can be done in one line:
+> On Claude Code 2.1.275 or newer, steps 2 and 3 can be done in one line:
 > `/plugin install securityauditx --marketplace s4tker/SecurityAuditX`
 
 **Update:** type `/plugin`, open the **Installed** tab, select
 `securityauditx` and choose **Update now**.
 **Uninstall:** in the same place, choose **Uninstall**.
 
-Other ways to install (from a terminal, for one project only, or by copying
-the folder manually): [docs/installation.md](docs/installation.md).
+### Option 2: Clone the repository
+
+You need [Git](https://git-scm.com/downloads). Check it with
+`git --version`: it must print a version number.
+
+#### Linux and macOS
+
+**1. Download the code.** Open a terminal and run:
+
+```bash
+git clone https://github.com/s4tker/SecurityAuditX.git
+cd SecurityAuditX
+```
+
+This creates a folder called `SecurityAuditX` in the current folder and
+moves into it.
+
+**2. Install the skill** for all your projects:
+
+```bash
+./install.sh --global
+```
+
+It copies `skills/security-audit` to `~/.claude/skills/security-audit`.
+`~` means your home folder.
+
+<details>
+<summary><b>Only for one project instead of all of them? Open this.</b></summary>
+
+```bash
+./install.sh --project ~/Projects/my-shop
+```
+
+`~/Projects/my-shop` is an example: replace it with the folder of **your**
+project. If you don't know the path:
+
+- type `./install.sh --project ` (with a space at the end), then drag your
+  project folder from the file manager (Finder on macOS) into the terminal
+  window. The path is written for you. Press **Enter**.
+- or open a terminal inside your project folder and run `pwd`. It prints
+  the path; copy it.
+
+The script creates the folders `.claude/skills/security-audit` inside your
+project by itself.
+
+</details>
+
+**3. Check it:**
+
+```bash
+ls ~/.claude/skills/security-audit
+```
+
+You should see `SKILL.md` in the list.
+
+**4. Use it.** Go to the project you want to audit, start Claude Code and
+type the command:
+
+```bash
+cd path/to/your/project
+claude
+```
+
+```
+/security-audit
+```
+
+**Update:** go back to the `SecurityAuditX` folder and run:
+
+```bash
+git pull
+./install.sh --global --update
+```
+
+(`--update` keeps the previous version as a backup.)
+
+**Uninstall:** `rm -r ~/.claude/skills/security-audit`
+
+#### Windows
+
+Every command goes into **PowerShell**: click Start, type `PowerShell`,
+open **Windows PowerShell**. To run a command, copy it from this page,
+right-click inside the window to paste it, and press **Enter**.
+
+**1. Download the code:**
+
+```powershell
+cd "$env:USERPROFILE\Documents"
+git clone https://github.com/s4tker/SecurityAuditX.git
+cd SecurityAuditX
+```
+
+This creates the folder `Documents\SecurityAuditX` and moves into it.
+`$env:USERPROFILE` means "my user folder" (for example
+`C:\Users\<your-name>`): write it exactly like that, PowerShell replaces it
+with the right folder on each computer.
+
+<details>
+<summary><b>No Git? Download a ZIP instead.</b></summary>
+
+1. Open https://github.com/s4tker/SecurityAuditX
+2. Click the green **Code** button → **Download ZIP**.
+3. In your **Downloads** folder, right-click `SecurityAuditX-main.zip` →
+   **Extract All...** → **Extract**.
+4. In PowerShell, move into the extracted folder:
+
+   ```powershell
+   cd "$env:USERPROFILE\Downloads\SecurityAuditX-main\SecurityAuditX-main"
+   ```
+
+</details>
+
+Run `dir`: you should see `README.md` and a folder called `skills`.
+
+**2. Install the skill** for all your projects:
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+Copy-Item -Recurse skills\security-audit "$env:USERPROFILE\.claude\skills\"
+```
+
+<details>
+<summary><b>Only for one project instead of all of them? Open this.</b></summary>
+
+First get your project's path:
+
+1. Open your project folder in **File Explorer**.
+2. Click the **address bar** at the top of the window. It changes to the
+   full path, for example `C:\Users\<your-name>\Projects\my-shop`.
+3. Press **Ctrl+C** to copy it.
+
+Then, in PowerShell from the SecurityAuditX folder, paste your path between
+the quotes of the first line (replacing the example) and run:
+
+```powershell
+$project = "C:\Users\<your-name>\Projects\my-shop"
+New-Item -ItemType Directory -Force "$project\.claude\skills" | Out-Null
+Copy-Item -Recurse skills\security-audit "$project\.claude\skills\"
+Test-Path "$project\.claude\skills\security-audit\SKILL.md"
+```
+
+The last command must print `True`.
+
+</details>
+
+**3. Check it:**
+
+```powershell
+Test-Path "$env:USERPROFILE\.claude\skills\security-audit\SKILL.md"
+```
+
+It must print `True`. If it prints `False`, you were not in the
+SecurityAuditX folder: repeat the `cd` command of step 1 and step 2.
+
+**4. Use it.** Go to the project you want to audit, start Claude Code and
+type the command:
+
+```powershell
+cd "C:\path\to\your\project"
+claude
+```
+
+```
+/security-audit
+```
+
+**Update:** go back to the `SecurityAuditX` folder, run `git pull`, delete
+the old copy (command below) and repeat step 2.
+
+**Uninstall:**
+
+```powershell
+Remove-Item -Recurse "$env:USERPROFILE\.claude\skills\security-audit"
+```
+
+More details and options: [docs/installation.md](docs/installation.md).
 
 ### Windows step by step
 
@@ -180,8 +375,9 @@ install Python, because the skill's scripts are written in Python.
 
 **Step 3. Install SecurityAuditX**
 
-Open Claude Code and follow the [Installation](#installation) steps above
-(the two `/plugin` commands). They are exactly the same on Windows.
+Follow [Option 1: Install as a plugin](#option-1-install-as-a-plugin-recommended)
+(recommended, two commands inside Claude Code) or
+[Option 2: Clone the repository](#windows) (Windows instructions).
 
 ## Usage
 

@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- README installation now shows both options step by step: plugin
+  (recommended) and cloning the repository (Linux/macOS and Windows),
+  including how to start Claude Code, check, update and uninstall.
+
 - Documentation uses the short command `/security-audit` for plugin
   installs too (verified: Claude Code resolves it to
   `securityauditx:security-audit`). The full name is documented for the
