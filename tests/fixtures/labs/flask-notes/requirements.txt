@@ -1,0 +1,5 @@
+# DELIBERATELY VULNERABLE lab for SecurityAuditX tests. Do not deploy.
+Flask==3.0.3
+Flask-Cors==4.0.1
+Flask-Login==0.6.3
+PyYAML==6.0.1

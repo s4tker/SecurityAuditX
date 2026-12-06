@@ -1,0 +1,16 @@
+{
+  "projects": {
+    "shop": {
+      "architect": {
+        "build": {
+          "configurations": {
+            "production": {
+              "sourceMap": true,
+              "optimization": true
+            }
+          }
+        }
+      }
+    }
+  }
+}
