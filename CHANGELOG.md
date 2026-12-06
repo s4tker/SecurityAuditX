@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Step-by-step Windows installation guide in the README for users new to
+  the command line (Python setup, download, install, check, update, remove).
+
 ### Changed
 
 - Minimum Python version is now 3.10: Python 3.9 is end-of-life and no

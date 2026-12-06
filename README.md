@@ -92,10 +92,14 @@ not enough evidence to decide, the finding is marked **not verified**.
 - Python 3.10 or newer on `PATH` as `python3` (developed with Python 3.14;
   CI tests 3.10, 3.12 and 3.14).
 - Git (optional, for history scanning).
-- Linux or macOS. Windows has not been tested (`install.sh` is a Bash
-  script; you can copy the folder manually).
+- Linux, macOS or Windows. On Windows, follow the
+  [step-by-step guide](#windows-step-by-step) below (`install.sh` is for
+  Linux and macOS only).
 
 ## Installation
+
+These steps are for **Linux and macOS**. On Windows, go to
+[Windows step by step](#windows-step-by-step).
 
 Clone the repository:
 
@@ -130,6 +134,143 @@ cp -R skills/security-audit ~/.claude/skills/
 
 Start a new Claude Code session and type `/security-audit`. More details:
 [docs/installation.md](docs/installation.md).
+
+### Windows step by step
+
+No previous experience is needed. Follow the steps in order. Every command
+goes into **PowerShell**, a window where you type commands:
+
+> **How to open PowerShell:** click the Start button, type `PowerShell`,
+> and click **Windows PowerShell**. A blue or black window opens. To run a
+> command, copy it from this page, right-click inside the window to paste
+> it, and press **Enter**.
+
+You also need [Claude Code](https://code.claude.com/docs) already
+installed and working on your computer.
+
+#### Step 1. Install Python
+
+The skill's scripts are written in Python, so Windows needs Python 3.10 or
+newer, available under the name `python3`.
+
+1. Open the **Microsoft Store** (Start button → type `Microsoft Store`).
+2. Search for **Python 3.13** (or the newest Python 3 version listed).
+3. Click **Get** or **Install** and wait until it finishes.
+
+The Microsoft Store version is the easiest because it creates the
+`python3` command automatically.
+
+#### Step 2. Check that Python works
+
+Close PowerShell and open it again (a new window sees newly installed
+programs). Then run:
+
+```powershell
+python3 --version
+```
+
+You should see something like `Python 3.13.5`. The first number must be 3
+and the second at least 10.
+
+<details>
+<summary><b>It did not work? Open this.</b></summary>
+
+- **The Microsoft Store opens instead of showing a version:** Python is not
+  installed yet. Go back to step 1.
+- **"python3 is not recognized..."** and you installed Python from
+  python.org instead of the Microsoft Store: the python.org installer does
+  not create the `python3` command. Run these two lines to create it (they
+  ask Python where it is installed, so they work on any computer):
+
+  ```powershell
+  $py = py -c "import sys; print(sys.executable)"
+  Copy-Item $py (Join-Path (Split-Path $py) "python3.exe")
+  ```
+
+  If you see **"Access denied"**, open PowerShell as administrator (Start
+  button → type `PowerShell` → right-click it → **Run as administrator**)
+  and run the two lines again. Then close PowerShell, open it again and
+  repeat the check.
+- **"py is not recognized..."** too: Python is not installed. Use the
+  Microsoft Store (step 1).
+- **The version is lower than 3.10:** install a newer Python from the
+  Microsoft Store.
+
+</details>
+
+#### Step 3. Download SecurityAuditX
+
+Choose **one** option.
+
+**Option A, without Git (simplest):**
+
+1. Open https://github.com/s4tker/SecurityAuditX
+2. Click the green **Code** button → **Download ZIP**.
+3. Open your **Downloads** folder, right-click `SecurityAuditX-main.zip` →
+   **Extract All...** → **Extract**.
+4. In PowerShell, go into the extracted folder:
+
+   ```powershell
+   cd "$env:USERPROFILE\Downloads\SecurityAuditX-main\SecurityAuditX-main"
+   ```
+
+**Option B, with Git** (if `git --version` shows a version):
+
+```powershell
+cd "$env:USERPROFILE\Documents"
+git clone https://github.com/s4tker/SecurityAuditX.git
+cd SecurityAuditX
+```
+
+To check that you are in the right folder, run `dir`. You should see
+`README.md` and a folder called `skills` in the list.
+
+> `$env:USERPROFILE` means "my user folder" (for example
+> `C:\Users\<your-name>`). Write it exactly like that: PowerShell replaces
+> it with the right folder on each computer.
+
+#### Step 4. Install the skill
+
+This makes `/security-audit` available in all your projects. From the
+SecurityAuditX folder (step 3), run:
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+Copy-Item -Recurse skills\security-audit "$env:USERPROFILE\.claude\skills\"
+```
+
+Check that it is there:
+
+```powershell
+Test-Path "$env:USERPROFILE\.claude\skills\security-audit\SKILL.md"
+```
+
+It must print `True`. If it prints `False`, you were not in the
+SecurityAuditX folder: repeat step 3 (the `cd` command) and step 4.
+
+> **Only for one project instead of all of them:** replace
+> `"$env:USERPROFILE\.claude\skills"` in both commands with your project's
+> folder followed by `\.claude\skills`, for example
+> `"C:\Projects\my-app\.claude\skills"`.
+
+#### Step 5. Use it
+
+1. Close Claude Code if it is open.
+2. Open Claude Code in the folder of the project you want to audit.
+3. Type `/security-audit` and press Enter.
+
+If `/security-audit` does not appear in the list, check that step 4 printed
+`True` and that you started a **new** Claude Code session.
+
+#### Update or remove
+
+- **Update:** download the new version (step 3), delete the old copy with
+  the command below, and repeat step 4.
+- **Remove:**
+
+  ```powershell
+  Remove-Item -Recurse "$env:USERPROFILE\.claude\skills\security-audit"
+  ```
 
 ## Usage
 
@@ -197,7 +338,8 @@ Excerpt:
 - Dependency audits (`npm audit`, `composer audit`, `pip-audit`) contact
   package registries, so they only run if you agree.
 - No performance or load testing: this project is focused on security only.
-- Windows is untested.
+- The automated tests run on Linux only. The Windows guide uses standard
+  PowerShell commands but is not covered by CI.
 
 ## Security and responsible use
 

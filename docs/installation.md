@@ -19,6 +19,10 @@ different command.
 - `python3` (3.10+) on `PATH`. The scripts use only the standard library.
 - Optional: `git` for history scanning.
 
+> **Windows:** follow the beginner-friendly
+> [Windows step by step](../README.md#windows-step-by-step) guide in the
+> README. The commands below are for Linux and macOS.
+
 ## A. Global installation
 
 ```bash
