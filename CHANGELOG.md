@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Removed
+
+- Manual installation and `install.sh`. SecurityAuditX is now installed
+  only as a Claude Code plugin. Users of a manual copy should remove
+  `~/.claude/skills/security-audit` to avoid loading the skill twice.
+
 ### Changed
 
 - README installation now shows both options step by step: plugin

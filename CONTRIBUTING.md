@@ -21,7 +21,7 @@ should help find vulnerabilities more accurately or more safely.
 git clone https://github.com/s4tker/SecurityAuditX.git
 cd SecurityAuditX
 python3 -m unittest discover -s tests/validation -t tests/validation -v
-./install.sh --global --link   # use your working copy in Claude Code
+claude --plugin-dir .          # use your working copy in Claude Code
 ```
 
 ## Adding a detection rule

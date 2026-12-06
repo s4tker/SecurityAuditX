@@ -7,7 +7,7 @@ import unittest
 from helpers import REPO, SCRIPTS, SKILL, run_script
 
 REQUIRED_FILES = [
-    "README.md", "LICENSE", "CONTRIBUTING.md", "CHANGELOG.md", ".gitignore", "install.sh",
+    "README.md", "LICENSE", "CONTRIBUTING.md", "CHANGELOG.md", ".gitignore",
     "docs/installation.md", "docs/usage.md", "docs/security-model.md", "docs/supported-technologies.md",
     "skills/security-audit/SKILL.md",
     "skills/security-audit/templates/audit-report.md",

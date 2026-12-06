@@ -41,7 +41,7 @@ unlikely, not impossible: that is why the next two layers exist.
 | Explicit confirmation | `race_probe` | Needs `--confirm-controlled`, a `controlled` scope on local/development/test, `payment_sandbox: true` for payments, at most 25 simultaneous requests |
 | Request budget | probes | `max_requests` and `max_concurrency` from the scope, with hard caps |
 | Tokens out of files | scope format | Identities reference environment variable names; tokens are never stored in the scope |
-| Overwrite protection | `render_report`, `install.sh` | Existing report or installation is not replaced without an explicit flag |
+| Overwrite protection | `render_report` | An existing report is not replaced without an explicit flag |
 
 ## 3. Claude Code permissions
 
