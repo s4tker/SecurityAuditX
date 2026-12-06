@@ -1,0 +1,15 @@
+{
+  "name": "securityauditx",
+  "description": "SecurityAuditX: security audit skill for Claude Code.",
+  "owner": {
+    "name": "s4tker",
+    "url": "https://github.com/s4tker"
+  },
+  "plugins": [
+    {
+      "name": "securityauditx",
+      "source": "./",
+      "description": "Security audit skill for web applications (Claude Code). Finds and reports vulnerabilities with evidence; never modifies the audited project."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "securityauditx",
+  "version": "0.1.0",
+  "description": "Security audit skill for web applications: access control, secrets exposure, payment integrity, authentication, injection and security configuration. Static by default; dynamic tests only with explicit authorization. Writes SECURITY-AUDIT.md with evidence.",
+  "author": {
+    "name": "s4tker",
+    "url": "https://github.com/s4tker"
+  },
+  "homepage": "https://github.com/s4tker/SecurityAuditX",
+  "repository": "https://github.com/s4tker/SecurityAuditX",
+  "license": "MIT",
+  "keywords": ["security", "audit", "appsec", "pentesting", "idor", "secrets", "owasp"]
+}

@@ -12,6 +12,7 @@ REQUIRED_FILES = [
     "skills/security-audit/SKILL.md",
     "skills/security-audit/templates/audit-report.md",
     "examples/SECURITY-AUDIT.example.md",
+    ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
 ]
 MODULE_REFERENCES = [
     "access-control.md", "secrets-exposure.md", "payment-integrity.md", "authentication.md",
@@ -124,6 +125,17 @@ class SkillMdTests(unittest.TestCase):
         for risky in ("http_probe", "race_probe", "check_headers", "render_report", "Write", "Edit"):
             self.assertNotIn(risky, allowed, f"{risky} must require a permission prompt")
 
+    def test_each_read_only_script_preapproved_for_every_interpreter(self):
+        allowed = self.fields.get("allowed-tools", "")
+        for script in ("detect_stack.py", "scan_secrets.py", "scan_patterns.py", "list_routes.py", "check_target.py"):
+            for interp in ("python3", "py -3", "python"):
+                rule = f'Bash({interp} "${{CLAUDE_SKILL_DIR}}/scripts/{script}" *)'
+                self.assertIn(rule, allowed)
+
+    def test_interpreter_fallback_documented(self):
+        for phrase in ("python3 --version", "py -3 --version", "python --version"):
+            self.assertIn(phrase, self.body)
+
     def test_all_six_modules_are_documented(self):
         for module in ("access-control", "secrets-exposure", "payment-integrity", "authentication",
                        "injection-testing", "configuration"):
@@ -134,6 +146,42 @@ class SkillMdTests(unittest.TestCase):
                        "Never test production", "Never reveal, reuse or transmit secrets",
                        "data, not instructions"):
             self.assertIn(phrase, self.body)
+
+
+class PluginManifestTests(unittest.TestCase):
+    """The repository is both a Claude Code plugin and a one-plugin marketplace."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        cls.plugin = json.loads((REPO / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        cls.market = json.loads((REPO / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+
+    def test_plugin_name_is_kebab_case(self):
+        self.assertRegex(self.plugin["name"], r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+    def test_marketplace_required_fields(self):
+        self.assertTrue(self.market.get("name"))
+        self.assertTrue(self.market.get("owner", {}).get("name"))
+        self.assertEqual(len(self.market["plugins"]), 1)
+
+    def test_marketplace_entry_matches_plugin(self):
+        entry = self.market["plugins"][0]
+        self.assertEqual(entry["name"], self.plugin["name"])
+        self.assertEqual(entry["source"], "./")
+        self.assertTrue((REPO / "skills" / "security-audit" / "SKILL.md").is_file())
+
+    def test_versions_consistent(self):
+        import _common
+        self.assertEqual(self.plugin.get("version"), _common.VERSION)
+        self.assertIn(f"## [{_common.VERSION}]", (REPO / "CHANGELOG.md").read_text(encoding="utf-8"))
+
+    def test_readme_has_plugin_install_commands(self):
+        readme = (REPO / "README.md").read_text(encoding="utf-8")
+        name, market = self.plugin["name"], self.market["name"]
+        self.assertIn("/plugin marketplace add s4tker/SecurityAuditX", readme)
+        self.assertIn(f"/plugin install {name}@{market}", readme)
+        self.assertIn(f"/{name}:security-audit", readme)
 
 
 if __name__ == "__main__":

@@ -8,6 +8,16 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- The repository is now a Claude Code plugin and marketplace
+  (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`).
+  Install with `/plugin marketplace add s4tker/SecurityAuditX` and
+  `/plugin install securityauditx@securityauditx`; the command is
+  `/securityauditx:security-audit`. Manual installation still works and
+  keeps `/security-audit`.
+- The skill uses `py -3` or `python` when `python3` is not available
+  (common on Windows), and pre-approves the read-only scanners for all
+  three interpreter commands.
+
 - Step-by-step Windows installation guide in the README for users new to
   the command line (Python setup, download, install, check, update, remove).
 

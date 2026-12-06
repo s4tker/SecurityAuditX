@@ -2,7 +2,7 @@
 name: security-audit
 description: Audit a web application for security vulnerabilities before it goes to production, acting as a careful security auditor that finds and reports problems without fixing them. Covers access control (IDOR/BOLA, privilege escalation), secrets exposure, payment integrity (double payments, race conditions, webhooks), authentication and sessions, injection (SQL, XSS, command, path traversal, deserialization), and security configuration (CORS, headers, rate limiting, debug, dependencies). Static analysis by default; dynamic and controlled tests only with explicit authorization against non-production targets. Writes SECURITY-AUDIT.md with evidence. Use when the user asks for a security audit, pentest-style review, vulnerability check, pre-release security review, or one of those specific checks.
 argument-hint: "[module] [static|dynamic|controlled] [target-url]"
-allowed-tools: Read, Grep, Glob, Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/detect_stack.py" *), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/scan_secrets.py" *), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/scan_patterns.py" *), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/list_routes.py" *), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/check_target.py" *)
+allowed-tools: Read, Grep, Glob, Bash(python3 --version), Bash(py -3 --version), Bash(python --version), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/detect_stack.py" *), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/scan_secrets.py" *), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/scan_patterns.py" *), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/list_routes.py" *), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/check_target.py" *), Bash(py -3 "${CLAUDE_SKILL_DIR}/scripts/detect_stack.py" *), Bash(py -3 "${CLAUDE_SKILL_DIR}/scripts/scan_secrets.py" *), Bash(py -3 "${CLAUDE_SKILL_DIR}/scripts/scan_patterns.py" *), Bash(py -3 "${CLAUDE_SKILL_DIR}/scripts/list_routes.py" *), Bash(py -3 "${CLAUDE_SKILL_DIR}/scripts/check_target.py" *), Bash(python "${CLAUDE_SKILL_DIR}/scripts/detect_stack.py" *), Bash(python "${CLAUDE_SKILL_DIR}/scripts/scan_secrets.py" *), Bash(python "${CLAUDE_SKILL_DIR}/scripts/scan_patterns.py" *), Bash(python "${CLAUDE_SKILL_DIR}/scripts/list_routes.py" *), Bash(python "${CLAUDE_SKILL_DIR}/scripts/check_target.py" *)
 ---
 
 # SecurityAuditX
@@ -45,6 +45,20 @@ Arguments given by the user: `$ARGUMENTS`
 
 Read [references/testing-safety.md](references/testing-safety.md) before any
 dynamic or controlled test.
+
+## Python interpreter
+
+The scripts need Python 3.10 or newer. Commands in this skill are written
+with `python3`. Before the first script, find which command works, in this
+order, and use the first one that reports 3.10+:
+
+1. `python3 --version` (Linux, macOS, Microsoft Store Python on Windows)
+2. `py -3 --version` (Windows Python launcher, python.org installer)
+3. `python --version`
+
+Use that command in place of `python3` in every command below. If none
+works, stop and tell the user to install Python 3.10+ (on Windows, from the
+Microsoft Store); do not install anything yourself.
 
 ## Arguments
 
