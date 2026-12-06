@@ -1,0 +1,25 @@
+# Environment files and credentials: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Audit outputs (may contain sensitive findings)
+SECURITY-AUDIT.md
+!examples/SECURITY-AUDIT.example.md
+security-audit-*/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
